@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Material</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    async function carregarMateriais() {
+      const response = await fetch('materiais.json');
+      const materiais = await response.json();
+      const container = document.getElementById('materiais');
+      materiais.forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'material';
+        div.innerHTML = `<h3>${m.titulo}</h3><p>${m.descricao}</p><a href="${m.link}" target="_blank">Abrir</a>`;
+        container.appendChild(div);
+      });
+    }
+    window.onload = carregarMateriais;
+  </script>
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="quem-somos.html">Quem Somos</a></li>
+        <li><a href="treinamentos.html">Treinamentos</a></li>
+        <li><a href="material.html">Material</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Material</h1>
+    <div id="materiais"></div>
+  </main>
+</body>
+</html>
